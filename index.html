@@ -449,7 +449,7 @@ function show(){let n=0;const t=setInterval(()=>{firework(cv.width*(.15+Math.ran
    Put your Tamil song next to index.html as  tamil-song.mp3
    and an instrumental as                       bgm.mp3
    If a file is missing, a soft built-in melody plays instead. */
-const SONG='tamil-song.mp3',BGM='bgm.mp3';
+const SONG='Kadhaippoma.mp3',BGM='Rhythm BGM Ringtone.mp3';
 let mode='song',playing=false,synth=null;const audio=new Audio();audio.loop=true;audio.volume=.85;
 function startSynth(){if(synth)return;const AC=new (window.AudioContext||window.webkitAudioContext)();
   const master=AC.createGain();master.gain.value=.22;master.connect(AC.destination);
