@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palani &amp; Sowmiya – Wedding Invitation</title>
+<meta name="description" content="Palani &amp; Sowmiya are getting married on 11 February 2027. Reception on 14 February 2027.">
+<meta property="og:title" content="Palani ❤ Sowmiya – We're Getting Married!">
+<meta property="og:description" content="Wedding 11 Feb 2027 · Reception 14 Feb 2027. Open our e-invitation for all the details.">
+<meta property="og:image" content="invitation.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Marcellus&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#2a0510;--maroon:#5a0f1f;--kumkum:#b3122f;--gold:#f5c76b;--gold2:#c9902c;
+  --turmeric:#ffd35a;--cream:#fff6dc;--mint:#e8f7f2;--lotus:#ff7aa8;--ink:#4a0a19;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:var(--night);color:var(--cream);overflow-x:hidden}
+body.locked{overflow:hidden;height:100vh}
+a{color:inherit}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:60;width:100%;height:100%}
+
+/* ============ INTRO : blooming lotus ============ */
+#intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 40%,#7a1630,#240410 75%);transition:opacity 1s 1.9s,visibility 0s 2.9s;text-align:center;padding:20px}
+#intro.open{opacity:0;visibility:hidden;pointer-events:none}
+.thunai{font-family:'Marcellus',serif;letter-spacing:4px;color:var(--gold);font-size:13px;text-transform:uppercase;margin-bottom:6px}
+.lotus{width:min(300px,72vw);height:min(300px,72vw);position:relative;margin:10px 0 6px;filter:drop-shadow(0 0 25px rgba(255,122,168,.55))}
+.lotus .p{position:absolute;left:50%;bottom:22%;width:26%;height:46%;margin-left:-13%;transform-origin:50% 100%;
+  background:linear-gradient(to top,#ff4f8a,#ffd0e0);border-radius:50% 50% 40% 40%/80% 80% 20% 20%;
+  transform:rotate(calc(var(--r)*.12)) scaleY(.85);transition:transform 1.5s cubic-bezier(.2,.8,.2,1);border:1px solid rgba(255,255,255,.4)}
+.lotus .p.b{background:linear-gradient(to top,#d93a73,#ff9fc0);height:40%;width:23%;margin-left:-11.5%}
+.lotus .core{position:absolute;left:50%;bottom:20%;width:22%;height:22%;margin-left:-11%;border-radius:50%;background:radial-gradient(circle,#fff3b0,#ffc83d);
+  box-shadow:0 0 30px #ffd35a;transform:scale(.3);transition:transform 1.4s .3s}
+.lotus.bloom .p{transform:rotate(var(--r)) scaleY(1)}
+.lotus.bloom .core{transform:scale(1.15)}
+.lotus .ripple{position:absolute;left:50%;bottom:8%;width:80%;height:16%;margin-left:-40%;border-radius:50%;border:2px solid rgba(245,199,107,.55);animation:ripple 3s infinite}
+.lotus .ripple:nth-child(2){animation-delay:1.5s}
+@keyframes ripple{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.intro-names{font-family:'Great Vibes',cursive;font-size:clamp(38px,9vw,56px);color:var(--gold);line-height:1.1}
+.open-btn{margin-top:22px;font-family:'Marcellus',serif;font-size:16px;letter-spacing:3px;padding:15px 36px;border:2px solid var(--gold);
+  background:linear-gradient(135deg,var(--gold),var(--gold2));color:#3b0714;border-radius:50px;cursor:pointer;font-weight:700;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(245,199,107,.7)}100%{box-shadow:0 0 0 28px rgba(245,199,107,0)}}
+.hint{margin-top:12px;font-size:12px;letter-spacing:2px;opacity:.75}
+
+/* ============ MUSIC ============ */
+.music{position:fixed;right:14px;bottom:14px;z-index:90;display:none;gap:10px}
+.music button{width:50px;height:50px;border-radius:50%;border:2px solid var(--gold);background:rgba(58,6,18,.88);color:var(--gold);font-size:20px;cursor:pointer;backdrop-filter:blur(6px)}
+.music button.on{animation:spin 4s linear infinite}
+.music .tg{font-size:10px;font-weight:600;line-height:1.1}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ============ SECTIONS ============ */
+section{position:relative;padding:90px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
+section.dark{background:radial-gradient(ellipse at 50% 0%,#8a1b33,#4a0a19 55%,#1d0309);color:var(--cream)}
+section.light{background:linear-gradient(180deg,#fff3c4,#ffe289);color:var(--ink)}
+section.mint{background:linear-gradient(180deg,#f2fcf8,#d9f2ea);color:var(--ink)}
+h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(44px,9vw,72px);line-height:1.1;margin-bottom:6px}
+.dark h2{color:var(--gold)}.light h2,.mint h2{color:var(--kumkum)}
+.eyebrow{font-family:'Marcellus',serif;letter-spacing:5px;font-size:12px;text-transform:uppercase;opacity:.8;margin-bottom:8px}
+.divider{display:flex;align-items:center;gap:10px;justify-content:center;margin:8px auto 30px;font-size:18px}
+.divider::before,.divider::after{content:"";width:70px;height:1px;background:currentColor;opacity:.5}
+.lead{max-width:680px;font-family:'Cormorant Garamond',serif;font-size:clamp(20px,3.4vw,26px);line-height:1.7}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(60px) scale(.96);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.l{transform:translateX(-90px)}.rv.r{transform:translateX(90px)}
+.rv.in{opacity:1;transform:none}
+
+/* ============ HERO ============ */
+.hero{min-height:100vh;justify-content:flex-start;padding-top:120px;padding-bottom:300px;background:radial-gradient(ellipse at 50% 20%,#9b2040 0%,#4a0a19 55%,#1d0309 100%)}
+.garlands{position:absolute;top:0;left:0;right:0;height:0;pointer-events:none;z-index:3}
+.string{position:absolute;top:0;transform-origin:top center;animation:sway var(--t,4s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+.string i{display:block;width:var(--s,14px);height:var(--s,14px);border-radius:50%;margin:0 auto 1px;background:radial-gradient(circle at 35% 30%,var(--c1),var(--c2));box-shadow:0 0 6px rgba(0,0,0,.35)}
+.string .bell{font-size:28px;line-height:1;margin-top:2px;filter:drop-shadow(0 0 8px #ffc94d);transform-origin:top center;animation:ring 2s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes ring{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+.sun{position:absolute;top:8%;left:50%;width:min(620px,140vw);height:min(620px,140vw);margin-left:calc(min(620px,140vw)/-2);border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(245,199,107,.14) 0 6deg,transparent 6deg 15deg);animation:spin 70s linear infinite;
+  -webkit-mask-image:radial-gradient(circle,#000 20%,transparent 68%);mask-image:radial-gradient(circle,#000 20%,transparent 68%)}
+.hero>*:not(.garlands):not(.sun):not(.sea):not(.boat-wrap){position:relative;z-index:2}
+.thunai-top{font-family:'Marcellus',serif;letter-spacing:4px;color:var(--gold);font-size:12px;text-transform:uppercase}
+.tamil-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(18px,3vw,24px);margin:8px 0 18px;opacity:.9}
+.names{font-family:'Great Vibes',cursive;font-size:clamp(64px,14vw,120px);line-height:1.05;color:var(--gold);padding:0 .1em;text-shadow:0 0 28px rgba(245,199,107,.45),0 3px 0 #8a5a12;animation:glow 3.5s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25)}}
+.names span{display:inline-block;opacity:0;transform:translateY(70px) rotate(10deg) scale(.6);animation:letter .9s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes letter{to{opacity:1;transform:none}}
+.amp{font-family:'Great Vibes',cursive;font-size:clamp(34px,7vw,56px);color:#ff6b8f;margin:-6px 0;animation:beat 1.3s infinite;display:inline-block}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.35)}30%{transform:scale(1)}45%{transform:scale(1.22)}}
+.full{font-family:'Marcellus',serif;letter-spacing:2px;font-size:clamp(12px,2.6vw,15px);margin-top:14px;opacity:.9}
+.date-pill{margin-top:22px;display:inline-block;padding:12px 28px;border:1px solid var(--gold);border-radius:60px;font-family:'Marcellus',serif;letter-spacing:3px;color:var(--gold);background:rgba(0,0,0,.25);font-size:clamp(12px,3vw,16px)}
+.scroll{margin-top:26px;color:var(--gold);font-size:12px;letter-spacing:4px;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+
+/* sea + boat */
+.sea{position:absolute;left:0;right:0;bottom:0;height:200px;z-index:1;overflow:hidden}
+.wave{position:absolute;left:0;bottom:0;width:200%;height:100%;animation:wave var(--w) linear infinite;opacity:var(--o)}
+@keyframes wave{to{transform:translateX(-50%)}}
+.boat{position:absolute;left:50%;bottom:62px;width:min(330px,62vw);margin-left:calc(min(330px,62vw)/-2);z-index:2;animation:boat 5s ease-in-out infinite;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+@keyframes boat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
+.boat-wrap{position:absolute;inset:0;z-index:2;pointer-events:none}
+
+/* ============ BLESSING ============ */
+.kural{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(24px,4.4vw,36px);line-height:1.5;max-width:720px;color:var(--gold)}
+.kural small{display:block;font-family:'Marcellus',serif;font-style:normal;font-size:12px;letter-spacing:4px;margin-top:14px;opacity:.7;color:var(--cream)}
+.peacock{position:absolute;font-size:60px;opacity:.18;animation:bob 6s infinite}
+
+/* ============ FAMILIES ============ */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:1000px;width:100%}
+.person{padding:34px 24px;border-radius:26px;background:rgba(255,255,255,.55);border:1px solid rgba(179,18,47,.3);box-shadow:0 14px 40px rgba(179,18,47,.12);position:relative;transition:transform .4s,box-shadow .4s}
+.person:hover{transform:translateY(-8px);box-shadow:0 22px 50px rgba(179,18,47,.25)}
+.person .role{font-family:'Marcellus',serif;letter-spacing:4px;font-size:12px;color:var(--kumkum)}
+.person .nm{font-family:'Great Vibes',cursive;font-size:46px;color:var(--kumkum);line-height:1.15;margin:8px 0 2px}
+.person .deg{font-family:'Marcellus',serif;letter-spacing:2px;font-size:13px;margin-bottom:12px}
+.person p{font-size:14px;line-height:1.75;font-weight:300}
+.person p b{font-weight:500}
+.person .ring{position:absolute;top:-18px;right:-10px;font-size:38px;animation:bob 3s infinite}
+.person hr{border:0;border-top:1px dashed rgba(179,18,47,.4);margin:14px 0}
+@media(max-width:720px){.pair{grid-template-columns:1fr}}
+
+/* ============ EVENTS ============ */
+.events{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:1040px;width:100%}
+.ev{padding:38px 26px;border-radius:28px;border:1px solid rgba(245,199,107,.65);background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03));backdrop-filter:blur(10px);position:relative;overflow:hidden;transition:transform .4s,box-shadow .4s;text-align:center}
+.ev:hover{transform:translateY(-10px);box-shadow:0 22px 55px rgba(245,199,107,.3)}
+.ev::before{content:"";position:absolute;top:-60%;left:-70%;width:50%;height:220%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transform:rotate(25deg);animation:sweep 6s infinite}
+@keyframes sweep{to{left:170%}}
+.ev .ico{font-size:50px;animation:bob 3s infinite}
+.ev h3{font-family:'Marcellus',serif;color:var(--gold);letter-spacing:5px;font-size:22px;margin:6px 0 2px}
+.ev .big{font-family:'Marcellus',serif;font-size:clamp(40px,7vw,54px);line-height:1.05;margin-top:10px}
+.ev .day{letter-spacing:4px;font-size:13px;text-transform:uppercase;opacity:.85}
+.ev .row{margin:12px 0;font-weight:300;line-height:1.65;font-size:15px}
+.ev .row b{display:block;font-family:'Marcellus',serif;color:var(--gold);font-weight:400;letter-spacing:3px;font-size:12px;text-transform:uppercase;margin-bottom:2px}
+.tag{display:inline-block;padding:5px 14px;border-radius:30px;background:rgba(245,199,107,.16);border:1px solid rgba(245,199,107,.5);font-size:12px;margin:3px}
+.btn{display:inline-block;margin-top:16px;padding:12px 26px;border-radius:40px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#3b0714;font-weight:600;text-decoration:none;letter-spacing:1px;transition:transform .3s,box-shadow .3s;border:0;cursor:pointer;font-family:inherit;font-size:14px}
+.btn:hover{transform:scale(1.07);box-shadow:0 8px 24px rgba(245,199,107,.4)}
+.btn.out{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.light .btn.out,.mint .btn.out{color:var(--kumkum);border-color:var(--kumkum)}
+@media(max-width:760px){.events{grid-template-columns:1fr}}
+
+/* ============ TIMELINE ============ */
+.tl{position:relative;max-width:560px;width:100%;text-align:left;padding-left:40px}
+.tl::before{content:"";position:absolute;left:12px;top:6px;bottom:6px;width:3px;background:linear-gradient(var(--kumkum),var(--gold2));border-radius:3px;transform-origin:top;transform:scaleY(0);transition:transform 2s}
+.tl.in::before{transform:scaleY(1)}
+.tl .st{position:relative;margin-bottom:28px;padding:16px 18px;background:rgba(255,255,255,.6);border-radius:16px;border:1px solid rgba(179,18,47,.25)}
+.tl .st::before{content:"❀";position:absolute;left:-39px;top:12px;width:26px;height:26px;background:var(--kumkum);color:#fff;border-radius:50%;text-align:center;line-height:26px;font-size:14px;box-shadow:0 0 0 5px rgba(179,18,47,.2)}
+.tl .st b{font-family:'Marcellus',serif;color:var(--kumkum);letter-spacing:2px;font-size:14px}
+.tl .st span{display:block;font-size:14px;font-weight:300;margin-top:2px}
+
+/* ============ CALENDAR ============ */
+.cal{width:min(420px,100%);padding:26px 20px 22px;background:#fff;border-radius:28px;border:4px solid var(--ink);box-shadow:12px 12px 0 #35b36b;color:var(--ink)}
+.cal .yr{font-family:'Marcellus',serif;font-size:42px;color:var(--kumkum);letter-spacing:3px}
+.cal .mo{display:inline-block;background:#35b36b;color:#06311a;padding:4px 30px;border-radius:12px;font-weight:600;font-size:22px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:15px}
+.grid .h{font-size:12px;opacity:.7;padding:4px 0}
+.grid .h:first-child,.grid .sun-d{color:var(--kumkum)}
+.grid .d{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;position:relative}
+.grid .d.hot{background:var(--kumkum);color:#fff;font-weight:600;animation:beat 1.6s infinite}
+.grid .d.hot2{background:var(--ink);color:var(--gold);font-weight:600;animation:beat 1.6s .5s infinite}
+.legend{display:flex;gap:14px;justify-content:center;margin-top:14px;font-size:12px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+
+/* ============ COUNTDOWN ============ */
+.count{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.count div{width:88px;padding:18px 0;border:1px solid var(--gold);border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.02))}
+.count b{display:block;font-family:'Marcellus',serif;font-size:36px;color:var(--gold);font-variant-numeric:tabular-nums}
+.count small{font-size:11px;letter-spacing:2px;text-transform:uppercase}
+
+/* ============ HOSTS ============ */
+.hosts{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:900px;width:100%}
+.host{padding:28px 22px;border-radius:22px;background:rgba(255,255,255,.55);border:1px dashed var(--kumkum)}
+.host h4{font-family:'Marcellus',serif;letter-spacing:3px;color:var(--kumkum);font-size:14px;margin-bottom:10px}
+.host p{font-size:14px;font-weight:300;line-height:1.7}
+.host .call{display:inline-block;margin:8px 4px 0;padding:9px 16px;border-radius:30px;background:var(--kumkum);color:#fff;text-decoration:none;font-size:13px;transition:transform .3s}
+.host .call:hover{transform:scale(1.08)}
+@media(max-width:720px){.hosts{grid-template-columns:1fr}}
+
+/* tagline + footer */
+.tagline{font-family:'Great Vibes',cursive;font-size:clamp(46px,10vw,88px);line-height:1.15;background:linear-gradient(90deg,#fff1c1,var(--gold),#ff9fc0,var(--gold),#fff1c1);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:250% center}}
+footer{background:#1d0309;padding:60px 20px 100px;text-align:center;color:var(--cream)}
+footer .names{font-size:clamp(50px,12vw,90px)}
+footer p{font-weight:300;margin-top:12px}
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:120;display:none;align-items:center;justify-content:center;padding:16px;overflow:auto}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:92vh;border-radius:10px}
+#lb button{position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);background:#3a0612;color:var(--gold);font-size:22px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body class="locked">
+<canvas id="fx"></canvas>
+
+<!-- ============ INTRO ============ -->
+<div id="intro">
+  <div class="thunai">Sri Draupadi Amman Thunai</div>
+  <div class="lotus" id="lotus">
+    <div class="ripple"></div><div class="ripple"></div>
+  </div>
+  <div class="intro-names">Palani &amp; Sowmiya</div>
+  <button class="open-btn" id="openBtn">OPEN INVITATION</button>
+  <div class="hint">🎵 Tap to open with music</div>
+</div>
+
+<div class="music" id="music">
+  <button id="tg" class="tg" title="Switch between song and instrumental">SONG<br>⇄BGM</button>
+  <button id="pp" class="on" title="Play / Pause">🎵</button>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="garlands" id="garlands"></div>
+  <div class="sun"></div>
+  <div class="thunai-top">Sri Draupadi Amman Thunai</div>
+  <div class="tamil-title">With love &amp; blessings, we invite you to our wedding</div>
+  <div class="names" id="n1">Palani</div>
+  <div class="amp">&amp;</div>
+  <div class="names" id="n2">Sowmiya</div>
+  <div class="full">M. PALANI, MCA &nbsp;·&nbsp; K. SOWMIYA, MCA</div>
+  <div class="date-pill">THURSDAY · 11 FEBRUARY 2027</div>
+  <div class="scroll">SCROLL ↓</div>
+
+  <div class="sea">
+    <svg class="wave" style="--w:14s;--o:.55" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 80 Q150 40 300 80 T600 80 T900 80 T1200 80 V200 H0Z" fill="#1d6b72"/></svg>
+    <svg class="wave" style="--w:9s;--o:.75;bottom:-14px" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 90 Q150 50 300 90 T600 90 T900 90 T1200 90 V200 H0Z" fill="#2a8f95"/></svg>
+  </div>
+  <div class="boat-wrap">
+    <svg class="boat" viewBox="0 0 400 230" aria-label="Golden swan boat with the couple">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="#d9962f"/><stop offset="1" stop-color="#8a5a12"/></linearGradient>
+      </defs>
+      <!-- swan neck -->
+      <path d="M44 118 C0 100 6 40 40 34 C62 30 70 50 56 60 C50 64 44 60 46 54" fill="none" stroke="url(#g)" stroke-width="16" stroke-linecap="round"/>
+      <circle cx="50" cy="52" r="3" fill="#2a0510"/><path d="M60 56 L82 62 L62 66Z" fill="#e8501a"/>
+      <!-- hull -->
+      <path d="M40 112 Q80 168 200 172 Q320 168 360 112 Q300 128 200 128 Q100 128 40 112Z" fill="url(#g)" stroke="#6b430a" stroke-width="3"/>
+      <path d="M70 134 Q200 156 330 134" fill="none" stroke="#ffe9a8" stroke-width="3" stroke-dasharray="6 7"/>
+      <!-- tail -->
+      <path d="M356 116 Q392 90 380 56 Q372 84 346 96Z" fill="url(#g)"/>
+      <!-- groom -->
+      <circle cx="170" cy="62" r="17" fill="#e0a27a"/><path d="M153 58 Q170 36 187 58 Q170 50 153 58Z" fill="#1c0a06"/>
+      <path d="M148 128 Q150 82 170 82 Q190 82 192 128Z" fill="#ffb81c"/><path d="M170 84 V128" stroke="#b3122f" stroke-width="3"/>
+      <!-- bride -->
+      <circle cx="232" cy="64" r="16" fill="#d79068"/><path d="M216 62 Q232 40 248 62 Q248 90 252 100 Q232 84 216 100Q220 84 216 62Z" fill="#1c0a06"/>
+      <path d="M208 128 Q210 84 232 84 Q254 84 256 128Z" fill="#c4163c"/><path d="M214 100 Q232 112 252 98" stroke="#ffd35a" stroke-width="3" fill="none"/>
+      <path d="M192 100 Q200 112 210 104" stroke="#e0a27a" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <!-- garland on boat -->
+      <g fill="#ff7aa8"><circle cx="110" cy="128" r="6"/><circle cx="130" cy="132" r="6"/><circle cx="270" cy="132" r="6"/><circle cx="290" cy="128" r="6"/></g>
+    </svg>
+  </div>
+</section>
+
+<!-- ============ BLESSING ============ -->
+<section class="dark" style="min-height:70vh;justify-content:center">
+  <span class="peacock" style="left:6%;top:12%">🦚</span><span class="peacock" style="right:6%;bottom:12%;animation-delay:-3s">🦚</span>
+  <div class="eyebrow rv">Thirukkural · 51</div>
+  <div class="divider rv">❀</div>
+  <p class="kural rv">“When a home is blessed with love and virtue,<br>that is its true grace and its fruit.”
+    <small>THIRUVALLUVAR</small></p>
+</section>
+
+<!-- ============ INVITATION TEXT ============ -->
+<section class="light">
+  <div class="eyebrow rv">Wedding Invitation</div>
+  <h2 class="rv">Dear Family &amp; Friends</h2><div class="divider rv">❀</div>
+  <p class="lead rv">Greetings! With the grace of the Almighty and the blessings of our elders,
+  we joyfully invite you to the auspicious wedding of our beloved children
+  <b>Palani</b> and <b>Sowmiya</b>, on <b>Thursday, 11 February 2027</b>.
+  Please join us with your family and friends to bless the couple and share our happiness.</p>
+
+  <div class="pair" style="margin-top:50px">
+    <div class="person rv l">
+      <span class="ring">💍</span>
+      <div class="role">THE GROOM</div>
+      <div class="nm">Palani</div>
+      <div class="deg">M. PALANI, MCA · Software Engineer, Chennai</div>
+      <p>Eldest son of<br><b>Mr. R. Mani &amp; Mrs. Indhirakandhi</b><br>Vengur Village, Thirukovilur Taluk, Kallakurichi District</p>
+      <hr>
+      <p>Grandson of<br><b>Late Mr. Ramasamy &amp; Late Mrs. Sellayi</b> (paternal)<br><b>Late Mr. Devaraj &amp; Mrs. Virudhambal</b> (maternal)</p>
+    </div>
+    <div class="person rv r">
+      <span class="ring">🌸</span>
+      <div class="role">THE BRIDE</div>
+      <div class="nm">Sowmiya</div>
+      <div class="deg">K. SOWMIYA, MCA</div>
+      <p>Only daughter of<br><b>Mr. S. Kumar &amp; Mrs. Neelavathi</b><br>Thuraipakkam, Chennai</p>
+      <hr>
+      <p>Granddaughter of<br><b>Late Mr. Santhanam &amp; Mrs. Kuppammal</b> (paternal)<br><b>Late Mr. Gopal &amp; Late Mrs. Kalyani</b> (maternal)</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EVENTS ============ -->
+<section class="dark" id="events">
+  <div class="eyebrow rv">Save the dates</div>
+  <h2 class="rv">The Celebrations</h2><div class="divider rv">❀</div>
+  <div class="events">
+    <div class="ev rv l">
+      <div class="ico">🛕</div><h3>WEDDING</h3>
+      <div class="day">Thursday</div><div class="big">11 FEB 2027</div>
+      <div class="row"><b>Muhurtham</b>4:30 AM – 6:00 AM<br><span class="tag">Aries (Mesha) Lagna</span></div>
+      <div class="row"><b>Tamil date</b>28 Thai · Parabhava year<br><span class="tag">Panchami</span><span class="tag">Revathi Nakshatra</span><span class="tag">Siddha Yoga</span></div>
+      <div class="row"><b>Venue</b>Sri Thandayuthapani Temple<br>Kolapparai Swamimalai</div>
+      <div class="row"><b>Wedding feast</b>AVM Thirumana Mahal<br>Chettithangal</div>
+      <a class="btn" target="_blank" rel="noopener" href="https://q.me-qr.com/ok77qq6y">📍 Wedding Location</a>
+    </div>
+    <div class="ev rv r">
+      <div class="ico">🥂</div><h3>RECEPTION</h3>
+      <div class="day">Sunday</div><div class="big">14 FEB 2027</div>
+      <div class="row"><b>Time</b>6:00 PM onwards<br><span class="tag">Dinner &amp; blessings</span></div>
+      <div class="row"><b>Venue</b>Samuthaya Nalakoodam<br>IIT Colony, Pallikaranai<br>Chennai</div>
+      <a class="btn" target="_blank" rel="noopener" href="https://q.me-qr.com/4ywjg6b1">📍 Reception Location</a>
+    </div>
+  </div>
+  <div class="rv" style="margin-top:34px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+    <a class="btn out" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Palani+%26+Sowmiya+Wedding&dates=20270210T230000Z/20270211T003000Z&details=Muhurtham+4:30+AM+-+6:00+AM.+Wedding+feast+at+AVM+Thirumana+Mahal,+Chettithangal.&location=Sri+Thandayuthapani+Temple,+Kolapparai+Swamimalai">📅 Add Wedding to Calendar</a>
+    <a class="btn out" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Palani+%26+Sowmiya+Reception&dates=20270214T123000Z/20270214T153000Z&details=Reception+from+6:00+PM+onwards.&location=Samuthaya+Nalakoodam,+IIT+Colony,+Pallikaranai,+Chennai">📅 Add Reception to Calendar</a>
+  </div>
+</section>
+
+<!-- ============ WEDDING DAY FLOW ============ -->
+<section class="light">
+  <div class="eyebrow rv">11 February 2027</div>
+  <h2 class="rv">The Wedding Day</h2><div class="divider rv">❀</div>
+  <div class="tl rv" id="tl">
+    <div class="st"><b>4:30 AM – 6:00 AM</b><span>Muhurtham · Wedding ceremony at Sri Thandayuthapani Temple, Kolapparai Swamimalai</span></div>
+    <div class="st"><b>After the ceremony</b><span>Blessings of the elders &amp; photographs with the newly-weds</span></div>
+    <div class="st"><b>Morning</b><span>Wedding feast at AVM Thirumana Mahal, Chettithangal</span></div>
+    <div class="st"><b>14 Feb · 6:00 PM</b><span>Reception at Samuthaya Nalakoodam, IIT Colony, Pallikaranai, Chennai</span></div>
+  </div>
+</section>
+
+<!-- ============ CALENDAR + COUNTDOWN ============ -->
+<section class="mint">
+  <div class="eyebrow rv">Mark your calendar</div>
+  <h2 class="rv">February 2027</h2><div class="divider rv">❀</div>
+  <div class="cal rv">
+    <div class="yr">2027</div><div class="mo">February</div>
+    <div class="grid" id="grid"></div>
+    <div class="legend"><span><i style="background:#b3122f"></i>11 · Wedding</span><span><i style="background:#4a0a19"></i>14 · Reception</span></div>
+  </div>
+</section>
+
+<section class="dark" style="min-height:80vh;justify-content:center">
+  <div class="eyebrow rv">Counting down to the muhurtham</div>
+  <h2 class="rv">Almost Time</h2><div class="divider rv">❀</div>
+  <div class="count rv">
+    <div><b id="d">00</b><small>Days</small></div><div><b id="h">00</b><small>Hours</small></div>
+    <div><b id="m">00</b><small>Mins</small></div><div><b id="s">00</b><small>Secs</small></div>
+  </div>
+  <p class="tagline rv" style="margin-top:60px">You are my beginning<br>and my end</p>
+</section>
+
+<!-- ============ HOSTS ============ -->
+<section class="light">
+  <div class="eyebrow rv">With warm regards</div>
+  <h2 class="rv">Inviting You With Love</h2><div class="divider rv">❀</div>
+  <div class="hosts">
+    <div class="host rv l">
+      <h4>BRIDE'S FAMILY</h4>
+      <p><b>S. Kumar &amp; Neelavathi</b><br>Thuraipakkam, Chennai</p>
+      <a class="call" href="tel:+917299727763">📞 72997 27763</a><a class="call" href="tel:+919841110229">📞 98411 10229</a>
+      <p style="margin-top:14px"><b>With love:</b> K. Subash, MBA &amp; Nisha, MBA<br>Cousin: S. Mirthika</p>
+    </div>
+    <div class="host rv r">
+      <h4>GROOM'S FAMILY</h4>
+      <p><b>R. Mani &amp; Indhirakandhi</b><br>Vengur</p>
+      <a class="call" href="tel:+917639646503">📞 76396 46503</a><a class="call" href="tel:+919043656418">📞 90436 56418</a>
+      <p style="margin-top:14px"><b>With love:</b> V. Mohan &amp; Pushpa, Vengur<br>Cousins: M. Mamitha, M. Vetrichelvan, M. Sarvesh</p>
+    </div>
+  </div>
+  <button class="btn rv" style="margin-top:40px" id="seeCard">🖼️ View Printed Invitation</button>
+</section>
+
+<footer>
+  <div class="names" id="fn">Palani &amp; Sowmiya</div>
+  <p>Your presence and blessings will make our day truly special. ❤</p>
+  <p style="font-size:12px;opacity:.55;letter-spacing:3px">#PALANIWEDSSOWMIYA</p>
+</footer>
+
+<div id="lb"><button id="lbx" aria-label="Close">✕</button><img src="invitation.jpg" alt="Printed wedding invitation of Palani and Sowmiya"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+
+/* ---------- lotus petals ---------- */
+(function(){const L=$('lotus');
+  [[-70,0],[-35,0],[0,0],[35,0],[70,0]].forEach(([r])=>{const p=document.createElement('div');p.className='p';p.style.setProperty('--r',(r*1.6)+'deg');L.appendChild(p)});
+  [[-100],[-55],[-15],[15],[55],[100]].forEach(([r])=>{const p=document.createElement('div');p.className='p b';p.style.setProperty('--r',(r*1.0)+'deg');L.appendChild(p)});
+  const c=document.createElement('div');c.className='core';L.appendChild(c);
+  setTimeout(()=>L.classList.add('bloom'),500)})();
+
+/* ---------- garlands & bells ---------- */
+(function(){const G=$('garlands'),n=Math.max(6,Math.round(innerWidth/130));
+  const pal=[['#fff1a8','#ffb81c'],['#ff9fc0','#e0457b'],['#ffd35a','#e08a00']];
+  for(let i=0;i<n;i++){const s=document.createElement('div');s.className='string';
+    s.style.left=(i+.5)*100/n+'%';s.style.setProperty('--t',(3+Math.random()*2)+'s');s.style.setProperty('--dl',(-Math.random()*4)+'s');
+    const len=i%2?9:5+Math.floor(Math.random()*4);const p=pal[i%3];
+    for(let k=0;k<len;k++){const f=document.createElement('i');f.style.setProperty('--c1',pal[(i+k)%3][0]);f.style.setProperty('--c2',pal[(i+k)%3][1]);f.style.setProperty('--s',(12+((k%2)*4))+'px');s.appendChild(f)}
+    if(i%2){const b=document.createElement('div');b.className='bell';b.textContent='🔔';s.appendChild(b)}
+    G.appendChild(s)}})();
+
+/* ---------- names letter by letter ---------- */
+function splitNames(id,delay){const el=$(id),t=el.textContent;el.textContent='';
+  [...t].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c===' '?' ':c;s.style.animationDelay=(delay+i*.11)+'s';el.appendChild(s)})}
+splitNames('n1',.3);splitNames('n2',1.2);
+
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+/* ---------- calendar (Feb 2027 starts on Monday) ---------- */
+(function(){const g=$('grid');['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(x=>{const h=document.createElement('div');h.className='h';h.textContent=x;g.appendChild(h)});
+  const first=new Date(2027,1,1).getDay();
+  for(let i=0;i<first;i++)g.appendChild(document.createElement('div'));
+  for(let d=1;d<=28;d++){const c=document.createElement('div');c.className='d';c.textContent=d;
+    const dow=new Date(2027,1,d).getDay();if(dow===0)c.classList.add('sun-d');
+    if(d===11)c.classList.add('hot');if(d===14){c.classList.remove('sun-d');c.classList.add('hot2')}
+    g.appendChild(c)}})();
+
+/* ---------- countdown to 11 Feb 2027, 4:30 AM IST ---------- */
+const target=new Date('2027-02-11T04:30:00+05:30');
+function tick(){const t=Math.max(0,target-new Date()),p=n=>String(n).padStart(2,'0');
+  $('d').textContent=p(Math.floor(t/864e5));$('h').textContent=p(Math.floor(t/36e5)%24);
+  $('m').textContent=p(Math.floor(t/6e4)%60);$('s').textContent=p(Math.floor(t/1e3)%60)}
+tick();setInterval(tick,1000);
+
+/* ---------- timeline draw ---------- */
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$('tl').classList.add('in')}},{threshold:.3}).observe($('tl'));
+
+/* ---------- canvas: petals + fireworks ---------- */
+const cv=$('fx'),cx=cv.getContext('2d');
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener('resize',rs);
+const petals=[],sparks=[];
+const cols=['#ff4d6d','#ff8fa3','#ffd166','#f5c76b','#ff758f','#ffffff','#ff9f1c'];
+const mk=top=>({x:Math.random()*cv.width,y:top?-20:Math.random()*cv.height,r:5+Math.random()*8,vy:.5+Math.random()*1.3,vx:-.4+Math.random()*.8,a:Math.random()*6.28,va:(Math.random()-.5)*.05,c:cols[Math.random()*cols.length|0],sw:Math.random()*6});
+for(let i=0;i<(innerWidth<600?28:50);i++)petals.push(mk(false));
+function firework(x,y){const c=cols[Math.random()*cols.length|0];for(let i=0;i<70;i++){const a=Math.PI*2*i/70,sp=2+Math.random()*4;sparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:70,c})}}
+(function loop(){cx.clearRect(0,0,cv.width,cv.height);
+  petals.forEach(p=>{p.y+=p.vy;p.x+=p.vx+Math.sin((p.y+p.sw*50)/40)*.8;p.a+=p.va;if(p.y>cv.height+20)Object.assign(p,mk(true));
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.globalAlpha=.85;cx.beginPath();cx.ellipse(0,0,p.r,p.r/2,0,0,6.28);cx.fill();cx.restore()});
+  for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.x+=s.vx;s.y+=s.vy;s.vy+=.05;s.vx*=.985;s.l--;cx.globalAlpha=Math.max(0,s.l/70);cx.fillStyle=s.c;cx.beginPath();cx.arc(s.x,s.y,2.4,0,6.28);cx.fill();if(s.l<=0)sparks.splice(i,1)}
+  cx.globalAlpha=1;requestAnimationFrame(loop)})();
+addEventListener('pointerdown',e=>{if(!document.body.classList.contains('locked')&&!e.target.closest('a,button'))firework(e.clientX,e.clientY)});
+function show(){let n=0;const t=setInterval(()=>{firework(cv.width*(.15+Math.random()*.7),cv.height*(.15+Math.random()*.4));if(++n>9)clearInterval(t)},380)}
+
+/* ---------- MUSIC ----------
+   Put your Tamil song next to index.html as  tamil-song.mp3
+   and an instrumental as                       bgm.mp3
+   If a file is missing, a soft built-in melody plays instead. */
+const SONG='tamil-song.mp3',BGM='bgm.mp3';
+let mode='song',playing=false,synth=null;const audio=new Audio();audio.loop=true;audio.volume=.85;
+function startSynth(){if(synth)return;const AC=new (window.AudioContext||window.webkitAudioContext)();
+  const master=AC.createGain();master.gain.value=.22;master.connect(AC.destination);
+  const dl=AC.createDelay();dl.delayTime.value=.38;const fb=AC.createGain();fb.gain.value=.4;dl.connect(fb);fb.connect(dl);master.connect(dl);dl.connect(AC.destination);
+  const base=196,sc=[0,1,4,5,7,8,11,12,13,16,17,19],f=i=>base*Math.pow(2,sc[i]/12);
+  const phrase=[4,5,6,7,6,4,5,3,4,2,3,4,5,4,3,2,1,2,3,4,6,5,4,3];let step=0,alive=true;
+  const note=(fr,t,d,ty,v)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=fr;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)};
+  function sched(){if(!alive)return;const t=AC.currentTime+.05,b=.42,n=phrase[step%phrase.length];
+    note(f(n),t,b*1.8,'triangle',.5);note(f(n)*2,t,b,'sine',.18);
+    if(step%8===0)[0,4,7].forEach(k=>note(base/2*Math.pow(2,k/12),t,b*7,'sine',.22));
+    if(step%2===0)note(90,t,.15,'sine',.5);step++;synth.timer=setTimeout(sched,b*1000)}
+  synth={stop(){alive=false;clearTimeout(this.timer);AC.close();synth=null}};sched()}
+function stopAll(){audio.pause();if(synth)synth.stop()}
+async function play(){stopAll();audio.src=mode==='song'?SONG:BGM;
+  try{await audio.play()}catch(e){startSynth()}playing=true;$('pp').classList.add('on')}
+audio.addEventListener('error',()=>{if(playing&&!synth)startSynth()});
+$('pp').onclick=()=>{if(playing){stopAll();playing=false;$('pp').classList.remove('on')}else play()};
+$('tg').onclick=()=>{mode=mode==='song'?'bgm':'song';play()};
+
+/* ---------- open ---------- */
+$('openBtn').onclick=()=>{$('intro').classList.add('open');document.body.classList.remove('locked');
+  $('music').style.display='flex';play();setTimeout(show,1200)};
+
+/* ---------- lightbox ---------- */
+$('seeCard').onclick=()=>$('lb').classList.add('on');
+$('lbx').onclick=()=>$('lb').classList.remove('on');
+$('lb').onclick=e=>{if(e.target.id==='lb')$('lb').classList.remove('on')};
+</script>
+</body>
+</html>
